@@ -1,0 +1,33 @@
+# ===== Секреты и персональные данные — НИКОГДА не коммитить =====
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# База данных и импортируемые выгрузки (реальные чаты, имена, переписка, оценки)
+data/
+**/data/
+*.db
+*.db-shm
+*.db-wal
+*.xls
+*.xlsx
+
+# ===== Зависимости и сборки =====
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+build/
+
+# ===== Прочее =====
+*.log
+*.tar.gz
+.DS_Store
+.vscode/
+.idea/
+*.tmp
+_*.mjs
+_*.sh

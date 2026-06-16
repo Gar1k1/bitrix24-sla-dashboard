@@ -1,0 +1,31 @@
+# SLA Dashboard — запуск одной командой: docker compose up -d --build
+# (или make up). Backfill истории: docker compose --profile backfill run --rm backfill
+services:
+  backend:
+    build: ./backend
+    env_file: ./backend/.env
+    # SQLite-БД и Excel-импорт живут на хосте — переживают пересборку контейнера
+    volumes:
+      - ./backend/data:/app/data
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  # Разовый импорт архива из backend/data/import/*.xls. Запускается отдельным профилем,
+  # чтобы не стартовать вместе с основными сервисами.
+  backfill:
+    build: ./backend
+    env_file: ./backend/.env
+    volumes:
+      - ./backend/data:/app/data
+    command: ["node", "src/backfill.js"]
+    profiles:
+      - backfill
